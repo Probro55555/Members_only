@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Log In</title>
+</head>
+<body>
+  <% if (locals.user) {%>
+    <h1>WELCOME BACK <%= user.username %></h1>
+    <a href="/logout">LOG OUT</a>
+    <a href="/secret">Upgrade membership</a>
+    <a href="/message/createmsg">Create a new message</a>
+  <% } else { %>
+    <h1>please log in</h1>
+    <form action="/login" method="POST">
+      <label for="username">Username</label>
+      <input id="username" name="username" placeholder="username" type="text" />
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" />
+      <button type="submit">Log In</button>
+    </form>
+  <%}%>
+  <% messages.forEach((message) => { %>
+                    <h1><%= message.title %></h1>
+                    <% if (locals.user && (locals.user.is_admin || locals.user.mem_status)) { %>
+                      <h3><%= message.first_name %> </h3>
+                      <h3><%= message.last_name %></h3>
+                      <h3><%= message.message_time %></h3>
+                     <% } %>
+                    <h2><%= message.message_text %></h2>
+                    <% if (locals.user && locals.user.is_admin) { %>
+                      <form action="/message/delete/<%= message.message_id %>" method="post">
+                        <button type="submit">Delete</button>
+                      </form>
+                      <% } %>
+                   
+                        
+                <% }); %>
+</body>
+</html>
